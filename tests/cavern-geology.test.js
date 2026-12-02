@@ -5,6 +5,7 @@ import { LEVELS, createMap } from "../src/campaign.js";
 import { createTerrainProfile, buildTerrainSurface } from "../src/terrain.js";
 import { mineralBedGeometry } from "../src/cavern-geometry.js";
 import { causewayFoundationDistance } from "../src/echo-causeway-rules.js";
+import { inspectTerrainNormals } from "../scripts/inspect-terrain-normals-browser.js";
 const level = LEVELS[6],
   map = createMap(level),
   p = createTerrainProfile(map, level);
@@ -75,7 +76,7 @@ test("mineral roots, water edges, relay galleries and other discoveries retain t
           p.cavern.originalHeight(w.x + dx, w.z + dz),
         );
 });
-test("cavern bank chunks agree at shared edges and retain their geometry count and texture ownership", async (t) => {
+test("cavern banks retain shared fields and texture ownership while repaired corners face outward", async (t) => {
   t.mock.method(THREE.TextureLoader.prototype, "load", (url, onLoad) => {
     const texture = new THREE.Texture();
     queueMicrotask(() => onLoad?.(texture));
@@ -84,27 +85,41 @@ test("cavern bank chunks agree at shared edges and retain their geometry count a
   const g = { level, terrainProfile: p, world: new THREE.Group() };
   buildTerrainSurface(g);
   await g.terrainTexturesReady;
-  const shared = new Map();
+  const shared = new Map(),
+    smoothNormals = new Map(),
+    shading = inspectTerrainNormals(g);
+  assert.equal(shading.opposing, 0);
+  assert.equal(shading.invalid, 0);
+  assert.equal(shading.degenerate, 0);
+  assert(shading.maximumLengthError < 1e-5);
   let triangles = 0;
   for (const m of g.terrainMeshes) {
     const a = m.geometry.attributes,
       pos = a.position,
-      n = a.normal;
+      n = a.normal,
+      baseCount =
+        (m.geometry.parameters.widthSegments + 1) *
+        (m.geometry.parameters.heightSegments + 1);
+    assert(Number.isInteger(baseCount) && pos.count >= baseCount);
     triangles += m.geometry.index.count / 3;
     for (let i = 0; i < pos.count; i++) {
-      const v = [
-        pos.getY(i),
-        n.getX(i),
-        n.getY(i),
-        n.getZ(i),
-        a.cavernRock.getX(i),
-      ];
+      const v = [pos.getY(i), a.cavernRock.getX(i), a.uv.getX(i), a.uv.getY(i)],
+        normal = [n.getX(i), n.getY(i), n.getZ(i)];
       assert(v.every(Number.isFinite));
+      assert(normal.every(Number.isFinite));
       assert(n.getY(i) > 0);
-      assert(v[4] >= 0 && v[4] <= 1);
+      assert(v[1] >= 0 && v[1] <= 1);
       const key = pos.getX(i) + "," + pos.getZ(i);
       if (shared.has(key)) assert.deepEqual(v, shared.get(key));
       else shared.set(key, v);
+      // Original height-field normals still agree across chunks. Additional
+      // vertices belong to individual repaired draw corners, which may need
+      // a different normal; their actual face orientation is checked above.
+      if (i < baseCount) {
+        if (smoothNormals.has(key))
+          assert.deepEqual(normal, smoothNormals.get(key));
+        else smoothNormals.set(key, normal);
+      }
     }
     m.geometry.dispose();
   }
