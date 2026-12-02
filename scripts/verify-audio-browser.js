@@ -25,7 +25,8 @@ function measure(buffer, from = 0, to = buffer.duration) {
 }
 
 export async function verifyAudio() {
-  const results = [];
+  const results = [],
+    kinds = Object.keys(AUDIO_SOURCES);
   for (const sampleRate of [22050, 48000]) {
     const ctx = new OfflineAudioContext(2, sampleRate * 12, sampleRate);
     const sound = new Soundscape();
@@ -35,7 +36,7 @@ export async function verifyAudio() {
     mix.connect(ctx.destination);
     sound.buses = { ambience: { input: mix } };
     await Promise.all(
-      Object.keys(AUDIO_SOURCES).map(async (kind, index) => {
+      kinds.map(async (kind, index) => {
         const source = {
           id: `stress-${kind}`,
           kind,
@@ -47,7 +48,7 @@ export async function verifyAudio() {
         const voice = sound.voices.get(source.id);
         voice.node.gain.value = AUDIO_SOURCES[kind].gain;
         // Faster transitions than gameplay's 10 Hz spatial update, with differing
-        // phases across all nine source types and moving source coordinates.
+        // phases across every current source type and moving coordinates.
         for (let step = 1; step < 144; step++) {
           const time = step * 0.075;
           voice.obstruction.setBlocked((step + index) % 2 === 0, time);
@@ -85,7 +86,8 @@ export async function verifyAudio() {
       throw new Error("Obstruction did not attenuate high frequencies");
     results.push({
       sampleRate,
-      transitions: 143 * 9,
+      sourceKinds: kinds.length,
+      transitions: 143 * kinds.length,
       ...signal,
       blockedRatio: blocked.rms / clear.rms,
     });

@@ -1,6 +1,6 @@
 # Soundscape implementation and verification
 
-The added requirement is a polished distance-sensitive soundscape and unobtrusive music tailored to each chapter and objective. The implemented system uses local field recordings, positional Web Audio emitters, and an original adaptive synthesized score. Its behavior has been tested; final artistic approval and listening checks on a range of headphones, speakers, and mobile devices remain subjective production work.
+The added requirement is a polished distance-sensitive soundscape and unobtrusive music tailored to each chapter and objective. The implemented system uses local field recordings, positional Web Audio emitters, and an original adaptive synthesized score. Browser and signal checks cover its behavior below; subjective mix quality and device loudness remain limits of those measurements.
 
 ## Spatial sound
 
@@ -12,15 +12,15 @@ The implementation follows the [Web Audio specification](https://www.w3.org/TR/w
 
 ### Measured browser rendering
 
-A Chromium `OfflineAudioContext` rendered the actual bundled waterfall recording through an HRTF panner configured with a 6 m near radius and 70 m maximum radius. The same audio segment was used in every case. RMS values below are before the game's master and ambience mix gains.
+A December 2, 2026 Chromium `OfflineAudioContext` repeat rendered the actual bundled waterfall recording through the game's voice construction and HRTF panner, with a 6 m near radius and 70 m maximum radius. The same audio segment was used in every case. RMS values below include the source's configured level, before the game's master and ambience mix gains.
 
 | Listener position                    | Left RMS | Right RMS | Interpretation                                       |
 | ------------------------------------ | -------: | --------: | ---------------------------------------------------- |
-| 3 m, centered                        |  0.12592 |   0.12592 | Near-field level                                     |
-| 36 m, centered                       |  0.06689 |   0.06689 | 53.1% of near amplitude, matching linear attenuation |
+| 3 m, centered                        |  0.13918 |   0.13918 | Near-field level                                     |
+| 36 m, centered                       |  0.07394 |   0.07394 | 53.125% of near amplitude, matching linear attenuation |
 | 90 m, centered                       |        0 |         0 | Silent beyond the audible radius                     |
-| Source on the right                  |  0.09403 |   0.14197 | Correct directional balance                          |
-| Same position, listener rotated 180° |  0.14197 |   0.09403 | Left/right balance reverses                          |
+| Source on the right                  |  0.08857 |   0.13565 | Correct directional balance                          |
+| Same position, listener rotated 180° |  0.13517 |   0.08812 | Left/right balance reverses                          |
 
 A stress check supplied 40 nearby emitters and observed 12 active voices, matching the configured cap. All five recording files decoded in Chromium; all eight chapter sound banks initialized without a reported load error. The audio context was explicitly suspended and its state was confirmed as `suspended`.
 
@@ -36,7 +36,7 @@ Articulated guardian steps emit a short, low stone-footfall sound at the planted
 
 A chapter-switching check exposed a recurring Chromium BiquadFilter warning even after cutoff automation was slowed. `src/audio-occlusion.js` now runs clear and muffled filters with fixed coefficients and crossfades their gains over approximately 300 ms. Both branches use Q = 0.5 and cutoffs below Nyquist. Obstruction no longer automates filter frequency.
 
-The repeatable browser check in `scripts/verify-audio-browser.js` rendered all nine actual ambience voice types with moving emitters and 1,287 obstruction transitions at each sample rate. At 22,050 Hz, peak amplitude was 0.11146 and RMS was 0.02101; at 48,000 Hz, peak was 0.24622 and RMS was 0.04522. Every sample was finite and neither mix clipped. A separate 4 kHz tone fell to 12.1% and 14.2% of clear-path amplitude when muffled. Synthetic noise means exact amplitudes vary between runs. A live test then changed chapter audio 24 times, varied objective arrangements and obstruction, respected the 12-voice cap, and retired every playing node. Chromium reported no warnings or errors during these checks. They do not establish hour-long audio stability on every browser.
+The repeatable browser check in `scripts/verify-audio-browser.js` now reports its count from the current source registry. The December 2 repeat renders all eighteen voice types with moving emitters and 2,574 obstruction transitions at each sample rate. At 22,050 Hz, peak amplitude is 0.12676 and RMS is 0.02149; at 48,000 Hz, peak is 0.24703 and RMS is 0.04572. Every sample is finite and neither stress mix clips. A separate 4 kHz tone falls to 12.1% and 14.2% of clear-path amplitude when muffled. Synthetic noise means exact amplitudes vary between runs. An earlier live test changed chapter audio 24 times, varied objective arrangements and obstruction, respected the 12-voice cap, and retired every playing node. Chromium reports no warnings or errors in the current repeat. These checks do not establish continuous audio stability on every browser.
 
 Run the signal check from the development browser console:
 
@@ -52,7 +52,7 @@ Each arrangement includes rests. Objective index changes phrase voicing and moti
 
 Music fades to 14% of its current mix during puzzles and 32% during reading. Ambience also ducks, while action and puzzle cues remain on their independent bus. Chapter changes crossfade their audio buses and retire the old sources. Hidden tabs suspend the context. A master compressor limits overlapping transients.
 
-Browser offline renders confirmed that each of the eight arrangements produces finite, nonzero audio without clipping. These signal checks do not substitute for human listening or a device loudness survey.
+The December 2 browser repeat renders two-bar excerpts for all 69 objective stages across the eight chapters through the actual score and instrument functions. Each produces finite, nonzero audio without clipping. RMS ranges from 0.00682 to 0.00885, with peak amplitudes from 0.03786 to 0.06582. These are dry instrument-bus observations before scene mixing, reverb and limiting; they do not establish subjective mix quality or device loudness. All four audio regressions and three CPU-guard checks pass, and the verification browser/server close after the run.
 
 ## User controls and persistence
 
