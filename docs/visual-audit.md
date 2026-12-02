@@ -25,6 +25,18 @@ reviewed final development views, 77 clear optical controls and 77 assisted
 local movement legs. The nine paired room cameras remain identical. This
 improves the observed wall family; the broader playable-world audit stays open.
 
+The follow-up reviews all 144 optional discovery views, plus 110 initial-state
+frames of special structures, sky bridges and all 21 cable-course roots. Seven
+duplicate pairs leave 103 unique structure stances; four cavern exterior
+observers need interior recovery. Native jungle operating views expose a blank
+stair end and a character intersection with the channel-station pedestal. The
+[rain garden repair](rain-garden-stair-end.md) adds backed fitted stone and
+physical fixed station assemblies. All 39 selected regressions pass. Remaining
+operating/interior views, changed states and wider continuous routes stay open.
+The final garden pass reviews ten frames and 791 normal controller updates,
+with legal body/camera positions, and the built keyboard/touch checks retain
+the elevated position through four complete-store reload/start comparisons.
+
 The [cloud-terrace pavements](sky-court-paving.md) add ten distinct granite
 compositions around the wind instruments, with worn lanes and inlaid borders.
 The final review covers all ten court fronts and representative preset views.
@@ -612,6 +624,7 @@ Its frame inspection records a separate hand-reach issue as VA-33.
 | VA-273 | Raised bell landings have flat masonry/top surfaces, and a legal boundary stance buries clothing and equipment up to 446 mm in the stone. | [Dressed landing stone](bell-landing-stone.md) adds staggered shoulders and fitted paving at the original deck height, plus finite body clearance. All 77 selected tests pass; 112 standing/crouched boundary poses contain no recorded intersection. Physical point queries retain clear sound/sight beside the movement margin. Fourteen preceding and twenty final views are reviewed, and all 22 tracked landing resources dispose once. | Reproduced body and point-query defects repaired; local stonework improves. Repeated room/material families, wider composition, continuous contact/listening/device acceptance remain open |
 | VA-274 | Every boot/clothing probe scans the whole obstacle list, dominating a recorded crouched character-update CPU sample. | [Local grounding support candidates](grounding-support.md) retain the original height and surface rules with bounded full-search fallback. All 96 selected tests, 57,600 exact query comparisons, 32 paired sequences across eight chapters, three CPU-guard checks and the build pass. The 64 reviewed High captures retain final character vertices and positioned footfalls; the sampled sixty-update crouch batch falls from 51.091 s to 4.088 s, excluding rendering. Keyboard/touch crouching and two complete-store reload comparisons pass; owned helpers close. | Recorded query work reduced with sampled pose agreement; continuous frame-rate and broader world/contact/listening acceptance remain open |
 | VA-275 | Desert sanctuary recesses contain only a few short marks and read sparse beside the optical tables. | [Sixty-eight solar records](solar-wall-records.md) add nine room-specific compositions with closed, bonded stone and bronze. All 122 selected regressions pass, including actual niche containment and retained camera/roof/moving-gate checks. Thirty reviewed development views retain nine exact paired room observers; all 77 optical control positions and 77 assisted local routes remain clear. | Observed recessed-field composition improved; broader discovery, route, changed-state and continuous-contact acceptance remain open |
+| VA-276 | The jungle irrigation stair ends in a broad plain slab, and a browser ascent accepts the channel-station centre with the explorer embedded in its pedestal. | [Fitted stair-end stone and physical station assemblies](rain-garden-stair-end.md) repair the observed surfaces and contact. All 39 selected regressions pass, including 903 delivered wall rays, physical joint depth, all 45 tread/channel contacts and all 3 station approaches/retreats/older arrivals. Ten final browser views and 791 controller updates remain legal; native built keyboard/touch movement and 4 complete-store comparisons pass. | Local art and reproduced body intersection repaired; remaining operating/interior views, changed states and broader continuous routes remain open |
 
 
 

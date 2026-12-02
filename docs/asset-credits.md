@@ -1,5 +1,11 @@
 # Asset credits and provenance
 
+The [rain garden stair end and station contact repair](rain-garden-stair-end.md)
+uses the project's original fitted-stone geometry and finite triangle collision
+helpers in `src/rain-garden-art.js` and `src/rain-garden.js`. It reuses the
+existing credited jungle stone and vegetation. No external assets, recordings
+or dependencies are added. Its documentation images are game captures.
+
 The [desert interior solar records](solar-wall-records.md) use original project
 geometry in `src/solar-wall-records.js` with the existing sandstone and bronze
 materials. No external asset or dependency is added. Their five complete game

@@ -854,6 +854,9 @@ ride to the upper sluice, then return by the lift and stair. Channel orientation
 and the last completed lift stop persist.
 Its [construction artwork](docs/rain-garden-construction.md) adds fitted paving,
 a timber roof, a jointed waterwheel and lift rigging that clears the passenger.
+The [stair end and station contact repair](docs/rain-garden-stair-end.md) dresses
+the exposed retaining face and makes all three station pedestals physical,
+preventing the explorer from walking into their stone.
 
 Desert mirrors use **E / Use** at each numbered handwheel. Follow the reflected sunlight and activate the receiver when it lights up. The sanctuary tablet also offers diagram controls for the same saved mirrors.
 

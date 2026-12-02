@@ -59,6 +59,29 @@ export function gardenPavingGeometry(w, d, thickness, seed = 1) {
   return geometry;
 }
 
+// The last stair riser exposes a full-height retaining face. Keep the original
+// slab envelope and tread height while giving both faces fitted, bedded stone.
+export function gardenStairEndGeometry(w, height, depth, seed = 1) {
+  const geometry = fittedWallGeometry(
+    [
+      [-w / 2, -height / 2],
+      [w / 2, -height / 2],
+      [w / 2, height / 2],
+      [-w / 2, height / 2],
+    ],
+    depth,
+    seed,
+    0.8,
+  );
+  // Fitted crowns normally extend beyond their nominal front. This stair end
+  // meets an existing platform, so keep every face inside the old slab bounds.
+  const p = geometry.attributes.position;
+  for (let i = 0; i < p.count; i++)
+    p.setZ(i, Math.max(-depth / 2, Math.min(depth / 2, p.getZ(i))));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 // Curved timber segments retain end joints, unlike a smooth torus. Axis is Z.
 export function gardenWheelSegment(inner, outer, depth, arc, seed = 1) {
   const shape = new THREE.Shape();

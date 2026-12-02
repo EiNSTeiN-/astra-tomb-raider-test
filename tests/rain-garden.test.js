@@ -4,11 +4,12 @@ import * as THREE from "three";
 import { LEVELS, createMap } from "../src/campaign.js";
 import { Adventure } from "../src/game.js";
 import { CameraSurfaces } from "../src/camera-collision.js";
-import { advanceCharacter } from "../src/character-motion.js";
+import { advanceCharacter, safeArrival } from "../src/character-motion.js";
 import { SaveStore } from "../src/storage.js";
 import { finishFieldTask } from "../src/field-world.js";
 import {
   buildRainGarden,
+  buildGardenStation,
   updateRainGarden,
   turnGardenChannel,
   startGardenLift,
@@ -22,7 +23,11 @@ import {
   GARDEN_FLOOR,
   GARDEN_UPPER,
 } from "../src/rain-garden-rules.js";
-import { gardenPavingGeometry } from "../src/rain-garden-art.js";
+import {
+  gardenPavingGeometry,
+  gardenStairEndGeometry,
+} from "../src/rain-garden-art.js";
+import { stoneBlockGeometry } from "../src/temple-architecture.js";
 function fixture(progress = { stage: 2 }) {
   const store = new SaveStore({
       getItem: () =>
@@ -300,6 +305,145 @@ test("fitted garden paving has level walking faces and closed bedding under its 
   assert(minimum < -0.005, "The fitted joints have physical depth");
   geometry.dispose();
   mesh.material.dispose();
+});
+
+test("the exposed stair end has recessed stone joints with opaque backing inside its old envelope", () => {
+  const game = fixture(),
+    garden = game.rainGarden;
+  game.world.updateMatrixWorld(true);
+  const ray = new THREE.Raycaster();
+  ray.far = 0.6;
+  const depths = [];
+  for (let ix = 0; ix <= 20; ix++)
+    for (let iy = 0; iy <= 42; iy++) {
+      ray.set(
+        new THREE.Vector3(
+          garden.x - 10.23 + ix * 0.123,
+          0.07 + iy * 0.122,
+          garden.z - 0.32,
+        ),
+        new THREE.Vector3(0, 0, 1),
+      );
+      const hit = ray.intersectObject(garden.root, true)[0];
+      assert(
+        hit,
+        "The end wall must retain opaque backing at every sampled joint",
+      );
+      const z = hit.point.z - garden.z;
+      assert(
+        z >= -0.01001 && z < 0.13,
+        "The facing stays inside the original stair slab",
+      );
+      depths.push(z);
+    }
+  assert(
+    Math.max(...depths) - Math.min(...depths) > 0.025,
+    "The delivered face needs physical joints across the former blank plane",
+  );
+
+  const geometry = gardenStairEndGeometry(2.6, GARDEN_FLOOR, 0.32, 88036);
+  geometry.computeBoundingBox();
+  const { min, max } = geometry.boundingBox;
+  assert(min.x >= -1.30001 && max.x <= 1.30001);
+  assert(
+    min.y >= -GARDEN_FLOOR / 2 - 0.00001 && max.y <= GARDEN_FLOOR / 2 + 0.00001,
+  );
+  assert(min.z >= -0.16001 && max.z <= 0.16001);
+  geometry.dispose();
+
+  // The preceding full-height block is a negative control: small irregularities
+  // in its broad face must not be mistaken for actual mortar recesses.
+  const old = new THREE.Mesh(
+    stoneBlockGeometry(2.6, GARDEN_FLOOR, 0.32, 88036),
+    new THREE.MeshBasicMaterial(),
+  );
+  old.updateMatrixWorld(true);
+  const control = [];
+  for (let ix = 0; ix <= 20; ix++)
+    for (let iy = 0; iy <= 42; iy++) {
+      ray.set(
+        new THREE.Vector3(
+          -1.23 + ix * 0.123,
+          -GARDEN_FLOOR / 2 + 0.07 + iy * 0.122,
+          -0.47,
+        ),
+        new THREE.Vector3(0, 0, 1),
+      );
+      const hit = ray.intersectObject(old)[0];
+      assert(hit);
+      control.push(hit.point.z);
+    }
+  assert(Math.max(...control) - Math.min(...control) < 0.025);
+  old.geometry.dispose();
+  old.material.dispose();
+});
+
+test("all three garden station pedestals reject body penetration while retaining reachable controls", () => {
+  const game = fixture();
+  game.box = (w, h, d, material, x, y, z, parent) => {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), material);
+    mesh.position.set(x, y, z);
+    parent.add(mesh);
+    return mesh;
+  };
+  const features = game.map.features.filter(
+    (f) => f.gardenHeight !== undefined,
+  );
+  assert.equal(features.length, 3);
+  const previous = globalThis.document;
+  globalThis.document = {
+    createElement: () => ({ getContext: () => ({ fillText() {} }) }),
+  };
+  try {
+    for (const f of features) {
+      const group = new THREE.Group();
+      group.position.set(f.x * 7, 0, f.z * 7);
+      game.world.add(group);
+      assert(buildGardenStation(game, f, group));
+    }
+  } finally {
+    globalThis.document = previous;
+  }
+  game.world.updateMatrixWorld(true);
+  for (const f of features) {
+    const x = f.x * 7,
+      z = f.z * 7,
+      y = f.gardenHeight;
+    assert.equal(
+      game.canMove(x, z, y),
+      false,
+      `${f.id}: feet must not enter the visible pedestal`,
+    );
+    assert.equal(
+      game.canMove(x, z + 1.2, y),
+      true,
+      `${f.id}: the front operating stance remains clear`,
+    );
+    place(game, x - game.rainGarden.x, y, z + 1.2 - game.rainGarden.z);
+    tick(game, 90, { x: 0, z: -3 });
+    const dz = game.player.position.z - z;
+    assert(dz > 0.5, `${f.id}: normal movement must not cross into the wheel`);
+    assert(
+      dz > 0.8 || game.player.position.y >= y + 0.9,
+      `${f.id}: a close stance must stand above the real cap instead of inside the stone`,
+    );
+    assert(
+      Math.hypot(game.player.position.x - x, game.player.position.z - z) < 1.8,
+      `${f.id}: the wheel remains within interaction range`,
+    );
+    walk(game, x - game.rainGarden.x, z + 1.5 - game.rainGarden.z);
+    tick(game, 30);
+    assert(
+      Math.abs(game.player.position.y - y) < 0.02,
+      `${f.id}: the return to the operating floor remains clear`,
+    );
+    const recovered = safeArrival(game, { x, y, z });
+    assert(
+      recovered && Math.abs(recovered.y - y) <= 0.3,
+      `${f.id}: an older embedded save retains its landing elevation`,
+    );
+    assert(game.canMove(recovered.x, recovered.z, recovered.y));
+  }
 });
 
 test("the lift rigging clears a standing passenger and stays attached through its journey", () => {
