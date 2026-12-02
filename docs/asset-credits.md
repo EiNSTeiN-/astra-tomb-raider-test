@@ -1,5 +1,12 @@
 # Asset credits and provenance
 
+The [desert interior solar records](solar-wall-records.md) use original project
+geometry in `src/solar-wall-records.js` with the existing sandstone and bronze
+materials. No external asset or dependency is added. Their five complete game
+captures are converted losslessly to WebP with identical decoded pixels and
+dimensions; the noon before/after pair retains the same numeric observer,
+scene time and quality.
+
 The [cistern sight gauges and lamp sockets](cistern-sight-gauges.md) use original
 geometry in `src/cistern-gauge.js` and `src/hydraulic-lamp-geometry.js`, the
 existing bronze shader, and shared glass, liquid and ceramic material settings.

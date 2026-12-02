@@ -199,6 +199,59 @@ test("recessed inner walls and perforated crowns retain their actual camera dept
   t.diagnostic(`${queries} inner-wall and crown camera rays`);
 });
 
+test("delivered solar records stay bonded inside all recessed wall fields", (t) => {
+  const g = fixture(t);
+  let records = 0,
+    vertices = 0;
+  for (const gate of g.fieldGates) {
+    const r = gate.solarSanctuary,
+      delivered = new Map(parts(r).map((p) => [p.id, p]));
+    const gateInverse = gate.root.matrixWorld.clone().invert();
+    for (const record of r.records) {
+      const inverse = new T.Matrix4()
+        .fromArray(record.frame)
+        .invert()
+        .multiply(gateInverse);
+      const contour = record.niche.contour.map(([x, y]) => new T.Vector2(x, y));
+      const faces = T.ShapeUtils.triangulateShape(contour, []).map(
+        (f) =>
+          new T.Triangle(
+            ...f.map((i) => new T.Vector3(contour[i].x, contour[i].y, 0)),
+          ),
+      );
+      assert(
+        record.partIds.length >= 15,
+        "a full pictorial record occupies each niche",
+      );
+      for (const id of record.partIds)
+        for (const triangle of delivered.get(id).triangles)
+          for (const worldPoint of triangle) {
+            const p = worldPoint.clone().applyMatrix4(inverse);
+            assert(
+              p.z >= -0.34001 && p.z <= -0.25999,
+              `record ${gate.stage}/${record.side}: bonded depth ${p.z}`,
+            );
+            assert(
+              p.y > record.niche.bottom + 0.1,
+              "relief clears the niche sill and walking floor",
+            );
+            assert(
+              faces.some((face) =>
+                face.containsPoint(new T.Vector3(p.x, p.y, 0)),
+              ),
+              `record ${gate.stage}/${record.side}: inside carved opening`,
+            );
+            vertices++;
+          }
+      records++;
+    }
+  }
+  assert(records > 60 && vertices > 10000);
+  t.diagnostic(
+    `${records} recessed records; ${vertices} delivered vertices inside their bonded wall fields`,
+  );
+});
+
 test("new roof support agrees with delivered stone and leaves each authored skylight empty", (t) => {
   const g = fixture(t),
     ray = new T.Raycaster();

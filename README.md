@@ -98,6 +98,10 @@ painted timber records, recessed panels and fitted pulls on both faces.
 The [Desert sunlight revision](docs/solar-light.md) replaces broad white beam
 bands with thinner transparent gold paths, with quieter light on completed circuits.
 
+The [solar interior records](docs/solar-wall-records.md) fill 68 recessed wall
+fields across the desert's nine sanctuaries with stone and bronze compositions
+that follow each room's role, from the dawn horizon to the sealed sepulchre.
+
 The [nine Desert sanctuaries](docs/solar-sanctuaries.md) now have individual
 roof structures, recessed inner walls and stone entrance crowns, from an open
 aqueduct vault to a shaded corbelled sepulchre.

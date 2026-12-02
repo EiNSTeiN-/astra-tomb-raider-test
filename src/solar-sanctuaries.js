@@ -5,6 +5,7 @@ import { insetStonePolygon } from "./sky-masonry.js";
 import { projectStoneUVs } from "./stone-uv.js";
 import { stationAssemblySolid } from "./field-station-solids.js";
 import { mergeArchitecture } from "./visuals.js";
+import { buildSolarWallRecord } from "./solar-wall-records.js";
 
 const rect = (x, y, w, h) => [
   [x - w / 2, y],
@@ -153,6 +154,7 @@ function recordFor(gate) {
     parts: [],
     meshes: [],
     walls: [],
+    records: [],
     feature: { id: `solar-sanctuary-${gate.stage}` },
   });
 }
@@ -250,6 +252,7 @@ function builder(game, gate, m) {
     z = 0,
     frame = identity,
     holes = [],
+    finish = "dressed",
   ) => {
     const area = THREE.ShapeUtils.area(
       poly.map((p) => new THREE.Vector2(...p)),
@@ -264,7 +267,10 @@ function builder(game, gate, m) {
         return turn * area >= -1e-8;
       });
     if (convex) {
-      const geometry = dressedPrism(poly, depth);
+      const geometry =
+        finish === "cut"
+          ? crownPrism(poly, depth, [], 0)
+          : dressedPrism(poly, depth);
       geometry.translate(0, 0, z);
       return add(geometry, material, kind, frame, true, convexPlanes(geometry));
     }
@@ -367,7 +373,7 @@ export function buildSolarInnerWall(game, gate, m, { length, side, frame }) {
     frame,
     holes,
   );
-  for (const n of plan.niches) {
+  for (const [panel, n] of plan.niches.entries()) {
     const center = (n.bottom + n.top) / 2,
       outer = n.contour.map(([x, y]) => [
         n.x + (x - n.x) * 1.085,
@@ -386,21 +392,15 @@ export function buildSolarInnerWall(game, gate, m, { length, side, frame }) {
       "niche sill",
       frame,
     );
-    // Joined bronze records echo each objective without adding false controls.
-    for (let k = 0; k < 3 + (gate.stage % 3); k++) {
-      const px = n.x + (k - (2 + (gate.stage % 3)) / 2) * n.radius * 0.34;
-      box(
-        0.055,
-        0.32 + (k % 2) * 0.16,
-        0.02,
-        px,
-        2.12,
-        -0.265,
-        m.metal,
-        "inset witness mark",
-        frame,
-      );
-    }
+    const firstPart = r.parts.length;
+    buildSolarWallRecord(prism, m, gate.stage, n, panel, frame);
+    r.records.push({
+      side,
+      panel,
+      niche: n,
+      frame: frame.toArray(),
+      partIds: r.parts.slice(firstPart).map((part) => part.id),
+    });
     const top = n.top + 0.2;
     box(
       n.radius * 1.96,
