@@ -1,5 +1,10 @@
 # Asset credits and provenance
 
+The [specialized station contact repair](special-station-contact.md) registers
+the existing original station meshes with the project's triangle collision
+helpers. It reuses the credited scenery and character assets and adds no
+external asset, recording or dependency.
+
 The [rain garden stair end and station contact repair](rain-garden-stair-end.md)
 uses the project's original fitted-stone geometry and finite triangle collision
 helpers in `src/rain-garden-art.js` and `src/rain-garden.js`. It reuses the

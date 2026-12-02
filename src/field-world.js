@@ -29,23 +29,38 @@ import {
   updateSanctuaryGate,
 } from "./sanctuary-gates.js";
 import { fieldComplete, currentFieldTask, EXPEDITIONS } from "./expeditions.js";
-import { stationBlocked } from "./field-station-solids.js";
+import {
+  stationBlocked,
+  registerFixedStationSolids,
+} from "./field-station-solids.js";
 import { buildRegionalStation } from "./field-station-art.js";
 import { safeArrival } from "./character-motion.js";
 import { updateCarriedFittings } from "./carried-fittings.js";
+
+function buildPhysicalStation(builder, game, feature, group) {
+  if (!builder(game, feature, group)) return false;
+  // Preserve the calibrated dual-grip stance beside the shutter catch knobs.
+  registerFixedStationSolids(
+    game,
+    feature,
+    group,
+    builder === buildShutterStation ? { bodyPadding: 0.32 } : undefined,
+  );
+  return true;
+}
 
 export function buildFieldStation(game, f, group) {
   if (buildSurveyStation(game, f, group)) return;
   if (buildArcadeStation(game, f, group)) return;
   if (buildSunStation(game, f, group)) return;
-  if (buildShutterStation(game, f, group)) return;
-  if (buildCausewayStation(game, f, group)) return;
-  if (buildCartStation(game, f, group)) return;
+  if (buildPhysicalStation(buildShutterStation, game, f, group)) return;
+  if (buildPhysicalStation(buildCausewayStation, game, f, group)) return;
+  if (buildPhysicalStation(buildCartStation, game, f, group)) return;
   if (buildGardenStation(game, f, group)) return;
-  if (buildCraneStation(game, f, group)) return;
-  if (buildReflectorStation(game, f, group)) return;
-  if (buildCoralStation(game, f, group)) return;
-  if (buildFrozenStation(game, f, group)) return;
+  if (buildPhysicalStation(buildCraneStation, game, f, group)) return;
+  if (buildPhysicalStation(buildReflectorStation, game, f, group)) return;
+  if (buildPhysicalStation(buildCoralStation, game, f, group)) return;
+  if (buildPhysicalStation(buildFrozenStation, game, f, group)) return;
   if (buildJungleShrine(game, f, group)) return;
   if (hasTraversalCourse(game.level, f)) buildTraversalCourse(game, f, group);
   buildRegionalStation(game, f, group);

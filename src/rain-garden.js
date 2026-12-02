@@ -14,7 +14,7 @@ import {
 } from "./temple-architecture.js";
 import { timberGeometry } from "./monastery-architecture.js";
 import { mergeArchitecture } from "./visuals.js";
-import { stationAssemblySolid } from "./field-station-solids.js";
+import { registerFixedStationSolids } from "./field-station-solids.js";
 import {
   flumeMaterial,
   curtainMaterial,
@@ -106,20 +106,7 @@ export function buildGardenStation(game, f, group) {
   }
   sign.position.set(0, 2.05, 0.15);
   group.add(sign);
-  const fixed = [];
-  group.traverse((mesh) => {
-    if (!mesh.isMesh) return;
-    for (let parent = mesh; parent; parent = parent.parent)
-      if (parent === core) return;
-    if (
-      [mesh.material]
-        .flat()
-        .some((material) => material.transparent || material.alphaTest > 0)
-    )
-      return;
-    fixed.push(mesh);
-  });
-  stationAssemblySolid(game, f, fixed);
+  registerFixedStationSolids(game, f, group);
   return true;
 }
 

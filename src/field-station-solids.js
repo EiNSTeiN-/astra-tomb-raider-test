@@ -126,12 +126,51 @@ export function stationAssemblySolid(game, feature, meshes, options = {}) {
       supportRadius: options.supportRadius,
       supportable: options.support !== false,
       bodySupport: options.bodySupport !== false,
+      ...(options.node ? { node: options.node } : {}),
       bounds,
       triangles,
     };
   game.obstacles.push(solid);
   (feature.stationSolids ||= []).push(solid);
   return solid;
+}
+
+// Specialized mechanisms bypass the generic station furniture builder. Retain
+// their fixed opaque geometry for body, support and point queries as well.
+// Moving controls stay out of this static kernel; removable ice has its own
+// visibility-gated assembly so opening a lock cannot leave an invisible wall.
+export function registerFixedStationSolids(game, feature, group, options = {}) {
+  const fixed = [],
+    ice = [];
+  group.traverse((mesh) => {
+    if (!mesh.isMesh || mesh.isSkinnedMesh || mesh.isInstancedMesh) return;
+    let removable = false;
+    for (
+      let parent = mesh;
+      parent && parent !== group;
+      parent = parent.parent
+    ) {
+      if (parent === feature.core || parent.userData.animated) return;
+      if (parent === feature.frozenIce) removable = true;
+    }
+    if ([mesh.material].flat().some((m) => m.transparent || m.alphaTest > 0))
+      return;
+    mesh.geometry.computeBoundingBox();
+    const { min, max } = mesh.geometry.boundingBox;
+    if (["x", "y", "z"].some((axis) => max[axis] - min[axis] < 1e-6)) return;
+    (removable ? ice : fixed).push(mesh);
+  });
+  const result = [];
+  if (fixed.length)
+    result.push(stationAssemblySolid(game, feature, fixed, options));
+  if (ice.length)
+    result.push(
+      stationAssemblySolid(game, feature, ice, {
+        ...options,
+        node: feature.frozenIce,
+      }),
+    );
+  return result;
 }
 
 export function stationContains(solid, x, z, padding = 0) {

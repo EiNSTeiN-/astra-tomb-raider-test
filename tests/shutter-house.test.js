@@ -136,7 +136,14 @@ function cross(g, index) {
 function close(g, index) {
   for (let i = 0; i < 3; i++) {
     assert(startShutterTurn(g, index));
-    tick(g, 110);
+    for (let frame = 0; frame < 110; frame++) {
+      tick(g);
+      const p = g.player.position;
+      assert(
+        g.canMove(p.x, p.z, p.y - g.groundHeight(p.x, p.z)),
+        "The aligned wheel turn must stay outside its physical pedestal",
+      );
+    }
   }
   assert(g.progress.field.includes(`field-5-${index}`));
 }
@@ -232,14 +239,24 @@ test("the complete three-tier route requires its gaps and returns by the release
   assert(Math.abs(g.player.position.y - h.y - 3.6) < 0.01);
   cross(g, 0);
   close(g, 0);
+  // The station is physical now: take the inner side of its landing before
+  // joining the next stair, rather than walking through the pedestal centre.
+  move(g, 10.5, 4.94);
+  move(g, 10.5, 3.15);
+  move(g, 12, 3.15);
   move(g, 12, -8);
   assert(Math.abs(g.player.position.y - h.y - 6.6) < 0.01);
   cross(g, 1);
   close(g, 1);
+  move(g, -10.5, -7.06);
+  move(g, -10.5, -8.85);
+  move(g, -12, -8.85);
   move(g, -12, -20);
   assert(Math.abs(g.player.position.y - h.y - 9.6) < 0.01);
   cross(g, 2);
   close(g, 2);
+  move(g, 13.2, -19.06);
+  move(g, 13.2, -20);
   move(g, 18, -20);
   move(g, 18, 15);
   assert(

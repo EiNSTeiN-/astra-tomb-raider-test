@@ -37,6 +37,16 @@ The final garden pass reviews ten frames and 791 normal controller updates,
 with legal body/camera positions, and the built keyboard/touch checks retain
 the elevated position through four complete-store reload/start comparisons.
 
+The specialized-station follow-up audits 33 actual station assemblies and finds
+18 accepted standing centres inside visible fixed stone. The
+[physical station repair](special-station-contact.md) resolves those cases,
+retains landing-height recovery and visibility-gates removable lock ice.
+All 78 selected regressions pass. A final snow repeat retains the original
+shutter stance with a 32 cm body margin and records zero fixed-station contact
+among 48,095 rendered character vertices. Its sampled hand-to-grip discrepancy
+is tracked separately as VA-278; wider changed-state and continuous-route
+acceptance remains open.
+
 The [cloud-terrace pavements](sky-court-paving.md) add ten distinct granite
 compositions around the wind instruments, with worn lanes and inlaid borders.
 The final review covers all ten court fronts and representative preset views.
@@ -625,6 +635,8 @@ Its frame inspection records a separate hand-reach issue as VA-33.
 | VA-274 | Every boot/clothing probe scans the whole obstacle list, dominating a recorded crouched character-update CPU sample. | [Local grounding support candidates](grounding-support.md) retain the original height and surface rules with bounded full-search fallback. All 96 selected tests, 57,600 exact query comparisons, 32 paired sequences across eight chapters, three CPU-guard checks and the build pass. The 64 reviewed High captures retain final character vertices and positioned footfalls; the sampled sixty-update crouch batch falls from 51.091 s to 4.088 s, excluding rendering. Keyboard/touch crouching and two complete-store reload comparisons pass; owned helpers close. | Recorded query work reduced with sampled pose agreement; continuous frame-rate and broader world/contact/listening acceptance remain open |
 | VA-275 | Desert sanctuary recesses contain only a few short marks and read sparse beside the optical tables. | [Sixty-eight solar records](solar-wall-records.md) add nine room-specific compositions with closed, bonded stone and bronze. All 122 selected regressions pass, including actual niche containment and retained camera/roof/moving-gate checks. Thirty reviewed development views retain nine exact paired room observers; all 77 optical control positions and 77 assisted local routes remain clear. | Observed recessed-field composition improved; broader discovery, route, changed-state and continuous-contact acceptance remain open |
 | VA-276 | The jungle irrigation stair ends in a broad plain slab, and a browser ascent accepts the channel-station centre with the explorer embedded in its pedestal. | [Fitted stair-end stone and physical station assemblies](rain-garden-stair-end.md) repair the observed surfaces and contact. All 39 selected regressions pass, including 903 delivered wall rays, physical joint depth, all 45 tread/channel contacts and all 3 station approaches/retreats/older arrivals. Ten final browser views and 791 controller updates remain legal; native built keyboard/touch movement and 4 complete-store comparisons pass. | Local art and reproduced body intersection repaired; remaining operating/interior views, changed states and broader continuous routes remain open |
+| VA-277 | Actual geometry/query comparison accepts standing bodies inside fixed stone at 18 of 33 specialized field stations across six chapters. | [Fixed geometry registration](special-station-contact.md) covers affected reflector, frozen-lock, shutter, coral, freight-cart, echo-relay and crane assemblies. All 78 relevant regressions pass. A full scene audit removes all 18 reproduced misses; the final snow repeat preserves six landing-height recoveries and checks 48,095 character vertices without a fixed-station intersection. Removable ice follows visibility. | Reproduced fixed-stone body contact repaired; wider changed-state and continuous-route acceptance remain open |
+| VA-278 | The sampled shutter turning pose leaves the measured middle-knuckle targets approximately 0.385 m and 0.383 m from their calibrated grip points at phase 0.8 s. | Native High capture at the original 0.78 m stance records the discrepancy with legal body/camera positions. Moving the stance farther back worsens the measured reach, so its original stance and hand-animation code are retained. | Open; compare the prior runtime and collision-free pose, then resolve the hand/target frame or reach before broader character-contact acceptance |
 
 
 
