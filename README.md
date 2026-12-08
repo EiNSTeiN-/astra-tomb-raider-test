@@ -863,6 +863,9 @@ chapters, with landing-height recovery and removable lock ice.
 The [shutter contact inspection](docs/shutter-contact-inspection.md) verifies all
 nine catches with the normal pose/camera update order and explains why an older
 capture incorrectly showed the hands away from their grips.
+The [restored-world review](docs/restored-world-review.md) covers the specialized
+structures, all eighteen sky bridges and all twenty-one cable courses after
+their saved objectives are complete, with native views for constrained angles.
 
 Desert mirrors use **E / Use** at each numbered handwheel. Follow the reflected sunlight and activate the receiver when it lights up. The sanctuary tablet also offers diagram controls for the same saved mirrors.
 

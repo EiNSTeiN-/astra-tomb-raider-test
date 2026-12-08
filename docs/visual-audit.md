@@ -43,9 +43,19 @@ The specialized-station follow-up audits 33 actual station assemblies and finds
 retains landing-height recovery and visibility-gates removable lock ice.
 All 78 selected regressions pass. A final snow repeat retains the original
 shutter stance with a 32 cm body margin and records zero fixed-station contact
-among 48,095 rendered character vertices. Its sampled hand-to-grip discrepancy
-is tracked separately as VA-278; wider changed-state and continuous-route
-acceptance remains open.
+among 48,095 rendered character vertices. The
+[hand-to-grip investigation](shutter-contact-inspection.md) resolves VA-278 as
+an arrival-camera reset after posing; all nine catches pass with ordinary frame
+order and the existing animation.
+
+The [restored-world review](restored-world-review.md) covers all 57 specialized
+structures, sky bridges and cable-course roots in prepared completion states.
+All 54 clear overviews are reviewed; fifteen native or alternate views cover
+the three unavailable overviews and raised/interior working floors. All 207
+field IDs and eight optional recoveries pass fixture validation. Two original
+cavern headings retain foreground body occlusion; alternate headings at those
+same stances provide clear character views. Wider continuous routes and final
+release acceptance remain open.
 
 The [cloud-terrace pavements](sky-court-paving.md) add ten distinct granite
 compositions around the wind instruments, with worn lanes and inlaid borders.
