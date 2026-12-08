@@ -860,6 +860,9 @@ preventing the explorer from walking into their stone.
 The [specialized station contact repair](docs/special-station-contact.md)
 extends physical fixed-stone contact to eighteen reproduced cases across six
 chapters, with landing-height recovery and removable lock ice.
+The [shutter contact inspection](docs/shutter-contact-inspection.md) verifies all
+nine catches with the normal pose/camera update order and explains why an older
+capture incorrectly showed the hands away from their grips.
 
 Desert mirrors use **E / Use** at each numbered handwheel. Follow the reflected sunlight and activate the receiver when it lights up. The sanctuary tablet also offers diagram controls for the same saved mirrors.
 

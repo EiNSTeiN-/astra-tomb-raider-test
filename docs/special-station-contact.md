@@ -67,7 +67,10 @@ build, the development hook is absent, and all four captures are reviewed.
 There are no application errors or warnings; owned browsers and preview servers
 close afterward.
 
-The focused pose review also records a separate hand-contact discrepancy in the
-existing animation. Its original stance and hand-animation code are retained;
-hand-to-grip refinement remains open. These are targeted contact checks within the
-[open playable-world audit](visual-audit.md).
+The focused pose review initially recorded a separate hand-contact discrepancy.
+A [corrected inspection](shutter-contact-inspection.md) identifies its cause:
+the capture helper reset the arrival camera after posing, rotating the character
+without updating its hands. Preserving normal frame order passes all nine
+catches, with 432,855 character-vertex observations clear of fixed stone. The
+original stance and animation remain. These are targeted contact checks within
+the [open playable-world audit](visual-audit.md).
