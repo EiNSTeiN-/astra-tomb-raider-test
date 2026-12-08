@@ -2,6 +2,10 @@
 
 An original, browser-based third-person archaeological adventure built with Three.js, Vite, and plain JavaScript. Explore eight connected chapters, decipher ancient mechanisms, climb ruins, face stone guardians, and follow a missing expedition through a forgotten world.
 
+[Run locally](#run) · [Controls](#controls) · [Campaign](#campaign) · [Acceptance review](docs/campaign-acceptance.md)
+
+![Vesper exploring the jungle ruins in the browser, with the objective, compass and local map visible.](docs/images/campaign-acceptance/jungle-browser.webp)
+
 The [cistern sight gauges](docs/cistern-sight-gauges.md) show water levels in
 mounted glass sleeves, with graduated scales, seated target arrows and braced
 status-lamp sockets beside the handwheels.

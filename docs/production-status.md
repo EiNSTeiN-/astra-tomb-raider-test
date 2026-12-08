@@ -4,18 +4,24 @@ The updated acceptance target is a Tomb Raider-inspired adventure that runs enti
 
 The distance-sensitive environmental soundscape and quiet background music tailored to each level and objective remain part of the scope. The user revised the duration and graphics criteria on September 12, 2026. Earlier milestone notes below record the requirements and evidence at their publication time; their hour-long pacing and mandatory AAA statements no longer define acceptance.
 
+The [December 8 campaign acceptance](campaign-acceptance.md) completes the current
+surface, route, browser-input, local-save and sound-behavior review. All eight
+production cases and sixteen complete-store comparisons pass; all sixteen
+captures are reviewed. No outstanding placement or geometry defect is observed
+in the recorded review. The historical notes below retain their original scope.
+
 ## Requirement audit
 
 | Requirement                                   | Evidence in this workspace                                                                                                                                                                                                                                          | Status                                                                               |
 | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Entirely playable in a browser                | Vite application with bundled Three.js; actual browser checks exercised movement, camps, mechanisms, collectibles, and chapter completion. No backend services are required.                                                                                        | Implemented; broader browser/device coverage still needed                            |
-| Tomb Raider-inspired exploration and action   | Third-person camera, directional movement, sprinting, jumping, ledge mantling, guardian combat, ancient mechanisms, side discoveries, camps, and a campaign journal                                                                                                 | Implemented prototype; traversal and encounter design need further depth             |
-| Eight levels                                  | Eight deterministic, independently saved worlds and eight relic completion states; browser completion checks reached the campaign ending                                                                                                                            | Implemented                                                                          |
-| Distinct atmospheres, goals, and layouts      | Eight map topologies and color/light palettes; chapter-specific architectural landmarks; eight different puzzle disciplines; 69 objective configurations, 207 ordered field actions, physical gates, reservoir drainage, cooled lava, and 96 distinct journal pages | Implemented foundation; significant repeated structural geometry remains             |
-| Local-storage persistence                     | Tests cover save/reload round trips, independent chapter progress, corrupted/unavailable storage, and import/export. Browser test restored a solved objective after reload.                                                                                         | Implemented and tested                                                               |
-| A polished, rich playable surface with no observed placement or geometry defects | PBR materials, character art, lighting, terrain, water, vegetation and chapter-specific architecture; many local route and visual checks | **Incomplete: 77 court fronts, 69 intended interiors, 144 discoveries, initial structure views and all 57 restored structures reviewed, including native raised/interior recoveries; broader continuous routes and final acceptance remain** |
-| Distance-sensitive soundscape                 | Locally bundled birds, fire, water, and drips; HRTF emitters; linear distance falloff; occlusion filtering; 12-voice cap; visible sound landmarks                                                                                                                   | Implemented and behaviorally tested; broader listening/device evaluation remains     |
-| Quiet music tailored to levels and objectives | Eight original adaptive scores; per-objective voicing and traversal accents; restrained danger pulse; music/ambience ducking; independent persisted mix controls                                                                                                    | Implemented and signal-tested; subjective music and mix review remains               |
+| Entirely playable in a browser                | Vite application with bundled Three.js; actual browser checks exercised movement, camps, mechanisms, collectibles, and chapter completion. No backend services are required.                                                                                        | Implemented; eight current production chapter cases pass |
+| Tomb Raider-inspired exploration and action   | Third-person camera, directional movement, sprinting, jumping, ledge mantling, guardian combat, ancient mechanisms, side discoveries, camps, and a campaign journal                                                                                                 | Implemented; dedicated traversal, mechanism and encounter checks retained |
+| Eight levels                                  | Eight deterministic, independently saved worlds and eight relic completion states; browser completion checks reached the campaign ending                                                                                                                            | Implemented; all eight current production startups and saves checked |
+| Distinct atmospheres, goals, and layouts      | Eight map topologies and color/light palettes; chapter-specific architectural landmarks; eight different puzzle disciplines; 69 objective configurations, 207 ordered field actions, physical gates, reservoir drainage, cooled lava, and 96 distinct journal pages | Implemented; current eight-chapter visual and state review accepted |
+| Local-storage persistence                     | Tests cover save/reload round trips, independent chapter progress, corrupted/unavailable storage, and import/export. Browser test restored a solved objective after reload.                                                                                         | Implemented; sixteen current complete-store comparisons pass, with existing earned-progress/storage regressions |
+| A polished, rich playable surface with no observed placement or geometry defects | PBR materials, character art, lighting, terrain, water, vegetation and chapter-specific architecture; many local route and visual checks | Accepted in the December 8 campaign review; scope and limits recorded in campaign-acceptance.md |
+| Distance-sensitive soundscape                 | Locally bundled birds, fire, water, and drips; HRTF emitters; linear distance falloff; occlusion filtering; 12-voice cap; visible sound landmarks                                                                                                                   | Implemented and signal/behavior tested; listening-device limits documented |
+| Quiet music tailored to levels and objectives | Eight original adaptive scores; per-objective voicing and traversal accents; restrained danger pulse; music/ambience ducking; independent persisted mix controls                                                                                                    | Implemented; all 69 objective excerpts finite/unclipped, with restrained measured levels; device listening limits documented |
 
 ## Verification performed
 
@@ -4031,12 +4037,16 @@ The distance-sensitive environmental soundscape and quiet background music tailo
 - [Audio verification](audio-verification.md) records rendered distance attenuation, stereo reversal, voice limits, score checks, and mix persistence.
 - The newly expanded field routes and narrative content improve chapter substance. They still do not establish a one-hour play time. No duration claim is based on source-code size, route length, or accelerated checks.
 
-## Remaining production work
+## Current acceptance and limits
 
-1. Inspect the playable spaces of every chapter: approaches, camps, sanctuary courts, field stations, elevated routes, optional chambers, water interiors and return paths. Track observed placement, geometry, camera and rendering defects and fix them before closing the audit.
-2. Improve visual composition and surface richness wherever the audit reveals sparse, repetitive or unfinished-looking areas. Preserve distinct goals, atmospheres and map layouts. Additional duration is not a target.
-3. Refine remaining primitive architecture, character forms, effects and animation where they detract from the playable scene. Confirm changes in actual chapter lighting and poses, not only isolated asset galleries.
-4. Check lighting, terrain transitions, water, distant environments and visual feedback across the available graphics settings. Keep AAA as a direction while judging completion against the user's observable polish and defect criteria.
-5. Verify that the finished routes remain playable with keyboard, mouse and touch, that local saves retain earned progress, and that environmental attenuation and the quiet adaptive music continue to work.
+The current [campaign acceptance](campaign-acceptance.md) closes the finite review
+of the delivered eight chapters: courts and interiors, field stations and yards,
+discoveries, raised and water routes, initial/restored mechanisms, representative
+continuous circuits, production input and reloads, and distance/music behavior.
+Observed defects from those checks are repaired or identified as inspection
+artifacts, with their evidence retained in the linked notes.
 
-The goal remains open until the current playable world satisfies these visual criteria across all eight chapters, alongside the functional and audio requirements. Human one-hour playthroughs and commercial-AAA parity are no longer required for completion.
+This is an acceptance of the current reviewed playable surface. It does not
+claim every possible pose, an unassisted full-campaign playthrough, a minimum
+duration, commercial-AAA parity, consumer GPU frame rates or universal listening
+device quality. The recorded software-renderer and signal-test limits remain.
